@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "holdout_cutoff": "2025-04-01",
+  "n_train": 27110,
+  "n_holdout": 4575,
+  "n_features": 49,
+  "facility_classes": [
+    "Badminton Court",
+    "Clubhouse",
+    "Gym",
+    "Kids Play Area",
+    "Multipurpose Hall",
+    "Squash Court",
+    "Swimming Pool",
+    "Tennis Court",
+    "Yoga Lawn"
+  ]
+}

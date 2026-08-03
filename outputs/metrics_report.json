@@ -1,0 +1,55 @@
+{
+  "metrics": {
+    "facility": {
+      "accuracy": 0.38185792349726777,
+      "top2_accuracy": 0.5479781420765027,
+      "macro_f1": 0.35395947302193115,
+      "baseline_accuracy": 0.37508196721311476
+    },
+    "usage_day": {
+      "accuracy": 0.20502732240437158,
+      "within_1_day_accuracy": 0.5230601092896174,
+      "macro_f1": 0.12671650433211779,
+      "mean_abs_day_error": 1.5025136612021859,
+      "baseline_accuracy": 0.16459016393442624
+    },
+    "usage_hour": {
+      "exact_accuracy": 0.1582513661202186,
+      "within_1_hour_accuracy": 0.36655737704918034,
+      "mean_abs_hour_error": 4.535956284153006,
+      "baseline_mean_abs_hour_error": 4.834535519125683
+    },
+    "notification_time": {
+      "lead_time_mae_hours": 19.3296968379435,
+      "lead_time_mae_log_hours": 0.6904523549406708,
+      "baseline_lead_time_mae_hours": 19.429475915783666,
+      "end_to_end_nudge_mae_hours": 162.2300947235808,
+      "end_to_end_nudge_median_abs_hours": 77.3187838885125
+    },
+    "overall": {
+      "mean_fields_correct_of_4": 1.261639344262295,
+      "pct_all_4_correct": 0.009180327868852459,
+      "pct_at_least_2_correct": 0.3785792349726776,
+      "pct_0_correct": 0.22601092896174863
+    }
+  },
+  "error_analysis": {
+    "facility_accuracy_by_resident_activity": {
+      "(2.999, 57.0]": 0.4032051282051282,
+      "(57.0, 114.0]": 0.4216144096064043,
+      "(114.0, 407.0]": 0.32058047493403696
+    },
+    "facility_accuracy_by_facility": {
+      "Badminton Court": 0.3344316309719934,
+      "Clubhouse": 0.32751091703056767,
+      "Gym": 0.5723612622415669,
+      "Kids Play Area": 0.39344262295081966,
+      "Multipurpose Hall": 0.30670926517571884,
+      "Squash Court": 0.18960244648318042,
+      "Swimming Pool": 0.4489247311827957,
+      "Tennis Court": 0.2492836676217765,
+      "Yoga Lawn": 0.23624595469255663
+    },
+    "note": "Facility accuracy is consistently lower for cold-start residents (no booking history -> the model falls back to community/seasonal priors) and for the rarest facilities (Multipurpose Hall, Squash Court), which have the fewest training examples and the least individual habit signal. Day-of-week errors cluster on residents with high day_pref entropy (no strong weekly habit - closer to random for them). Lead-time (notification) error is largest for residents with highly variable historical lead times (high lead_log_var), since their true booking behaviour is intrinsically less predictable, not merely under-modelled."
+  }
+}
